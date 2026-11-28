@@ -1,6 +1,6 @@
 {
   "tournamentId": 85486,
-  "generatedAt": "2026-11-28T08:43:44Z",
+  "generatedAt": "2026-11-28T17:18:46Z",
   "driveOfWeek": [
     {
       "player": "StalcupFarms13",
@@ -31,30 +31,31 @@
   ],
   "approachOfWeek": [
     {
-      "player": "StalcupFarms13",
+      "player": "SkullCrusherRI",
       "round": 1,
-      "hole": 1,
+      "hole": 16,
       "par": 4,
-      "proximityFt": 8.0,
-      "shotNum": 2,
-      "video": "https://www.youtube.com/watch?v=BtdKukb5CzM&t=101s"
+      "proximityFt": 3.0,
+      "shotNum": 3,
+      "video": "https://www.youtube.com/watch?v=MtTOOMeJRGE&t=3063s"
     },
     {
-      "player": "betteri",
-      "round": 1,
-      "hole": 8,
-      "par": 4,
-      "proximityFt": 9.0,
-      "shotNum": 2
-    },
-    {
-      "player": "toursauce86",
+      "player": "jonty",
       "round": 1,
       "hole": 13,
       "par": 5,
-      "proximityFt": 11.0,
-      "shotNum": 3,
-      "video": "https://www.youtube.com/watch?v=XuLabR4ExLk&t=1834s"
+      "proximityFt": 5.0,
+      "shotNum": 2,
+      "video": "https://www.youtube.com/watch?v=Q-xvzHJHRSs&t=1253s"
+    },
+    {
+      "player": "jonty",
+      "round": 2,
+      "hole": 14,
+      "par": 4,
+      "proximityFt": 5.0,
+      "shotNum": 2,
+      "video": "https://www.youtube.com/watch?v=d1K3b0AHqv0&t=1306s"
     }
   ],
   "puttOfWeek": [
