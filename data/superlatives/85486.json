@@ -1,6 +1,6 @@
 {
   "tournamentId": 85486,
-  "generatedAt": "2026-11-28T17:18:46Z",
+  "generatedAt": "2026-11-28T23:15:26Z",
   "driveOfWeek": [
     {
       "player": "StalcupFarms13",
@@ -31,34 +31,40 @@
   ],
   "approachOfWeek": [
     {
-      "player": "SkullCrusherRI",
-      "round": 1,
-      "hole": 16,
-      "par": 4,
-      "proximityFt": 3.0,
-      "shotNum": 3,
-      "video": "https://www.youtube.com/watch?v=MtTOOMeJRGE&t=3063s"
-    },
-    {
-      "player": "jonty",
-      "round": 1,
-      "hole": 13,
-      "par": 5,
-      "proximityFt": 5.0,
-      "shotNum": 2,
-      "video": "https://www.youtube.com/watch?v=Q-xvzHJHRSs&t=1253s"
-    },
-    {
-      "player": "jonty",
+      "player": "magic",
       "round": 2,
-      "hole": 14,
+      "hole": 1,
       "par": 4,
-      "proximityFt": 5.0,
+      "proximityFt": 0.0,
+      "shotNum": 3
+    },
+    {
+      "player": "magic",
+      "round": 1,
+      "hole": 1,
+      "par": 4,
+      "proximityFt": 1.0,
+      "shotNum": 2
+    },
+    {
+      "player": "winch99",
+      "round": 2,
+      "hole": 18,
+      "par": 4,
+      "proximityFt": 2.0,
       "shotNum": 2,
-      "video": "https://www.youtube.com/watch?v=d1K3b0AHqv0&t=1306s"
+      "video": "https://www.youtube.com/watch?v=2u12fIAvSSs&t=2133s"
     }
   ],
   "puttOfWeek": [
+    {
+      "player": "winch99",
+      "round": 1,
+      "hole": 11,
+      "lengthFt": 26.0,
+      "shotNum": 3,
+      "video": "https://www.youtube.com/watch?v=9Du3SKACa4I&t=1253s"
+    },
     {
       "player": "boilertimmay",
       "round": 2,
@@ -67,19 +73,11 @@
       "shotNum": 2
     },
     {
-      "player": "boilertimmay",
+      "player": "ryanlane10",
       "round": 1,
       "hole": 9,
-      "lengthFt": 18.0,
-      "shotNum": 4
-    },
-    {
-      "player": "toursauce86",
-      "round": 1,
-      "hole": 16,
-      "lengthFt": 18.0,
-      "shotNum": 3,
-      "video": "https://www.youtube.com/watch?v=XuLabR4ExLk&t=2312s"
+      "lengthFt": 19.0,
+      "shotNum": 3
     }
   ]
 }
