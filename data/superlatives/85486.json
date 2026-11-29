@@ -1,6 +1,6 @@
 {
   "tournamentId": 85486,
-  "generatedAt": "2026-11-29T14:55:32Z",
+  "generatedAt": "2026-11-29T21:59:59Z",
   "driveOfWeek": [
     {
       "player": "StalcupFarms13",
@@ -66,17 +66,17 @@
       "video": "https://www.youtube.com/watch?v=9Du3SKACa4I&t=1253s"
     },
     {
-      "player": "boilertimmay",
-      "round": 2,
-      "hole": 6,
-      "lengthFt": 24.0,
-      "shotNum": 2
+      "player": "mrsnowman",
+      "round": 1,
+      "hole": 16,
+      "lengthFt": 25.0,
+      "shotNum": 3
     },
     {
-      "player": "ryanlane10",
+      "player": "mrsnowman",
       "round": 1,
-      "hole": 9,
-      "lengthFt": 19.0,
+      "hole": 13,
+      "lengthFt": 25.0,
       "shotNum": 3
     }
   ]
