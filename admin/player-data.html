@@ -234,11 +234,15 @@
     }
 
     async function setDuesField(username, field, value) {
+      return setDuesFields(username, { [field]: value });
+    }
+
+    async function setDuesFields(username, fields) {
       return queueWrite(username, async () => {
         try {
           const res = await fetch(DUES_API, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'set', season: state.season, username, field, value }),
+            body: JSON.stringify({ action: 'set', season: state.season, username, fields }),
           });
           if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Save failed');
           const d = await res.json();
@@ -323,15 +327,18 @@
       });
       tb.querySelectorAll('.paid-check').forEach(cb => {
         cb.addEventListener('change', async () => {
-          await setDuesField(cb.dataset.user, 'paid', cb.checked);
+          // Paid + auto-filled Date Paid go in ONE request — two back-to-back
+          // saves could overwrite each other via a stale KV read (Paid got lost).
+          const fields = { paid: cb.checked };
           if (cb.checked) {
             const dateInput = cb.closest('tr').querySelector('.date-paid-input');
             if (dateInput && !dateInput.value) {
               const today = todayLocal();
               dateInput.value = today;
-              await setDuesField(cb.dataset.user, 'datePaid', today);
+              fields.datePaid = today;
             }
           }
+          await setDuesFields(cb.dataset.user, fields);
         });
       });
       tb.querySelectorAll('.date-paid-input').forEach(inp => {

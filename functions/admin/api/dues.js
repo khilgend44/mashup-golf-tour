@@ -83,22 +83,28 @@ export async function onRequestPost(context) {
 
   const season = String(body.season || '').trim();
   const username = String(body.username || '').trim();
-  const field = String(body.field || '');
+  // Either one `field`/`value`, or a `fields` object to set several in ONE
+  // read-modify-write (KV reads can be stale right after a write, so two
+  // back-to-back single-field saves can clobber each other — e.g. Paid + Date Paid).
+  const updates = body.fields && typeof body.fields === 'object' ? body.fields : { [String(body.field || '')]: body.value };
   if (!season) return Response.json({ error: 'season required' }, { status: 400, headers: CORS });
   if (!username) return Response.json({ error: 'username required' }, { status: 400, headers: CORS });
   if (body.action !== 'set') return Response.json({ error: 'Unknown action' }, { status: 400, headers: CORS });
-  if (!FIELDS.includes(field)) return Response.json({ error: 'invalid field' }, { status: 400, headers: CORS });
+  const names = Object.keys(updates);
+  if (!names.length || !names.every(f => FIELDS.includes(f))) return Response.json({ error: 'invalid field' }, { status: 400, headers: CORS });
 
   const key = duesKey(season, username);
   const raw = await kvGet(accountId, apiToken, key);
   const prev = raw ? JSON.parse(raw) : { username };
 
-  let value = body.value;
-  if (field === 'paid') value = !!value;
-  else if (NUMERIC_FIELDS.includes(field)) value = value === '' || value == null ? null : Number(value);
-  else value = value ? String(value).trim() : '';
-
-  const rec = { ...prev, username: prev.username || username, [field]: value, updatedAt: new Date().toISOString() };
+  const rec = { ...prev, username: prev.username || username, updatedAt: new Date().toISOString() };
+  for (const field of names) {
+    let value = updates[field];
+    if (field === 'paid') value = !!value;
+    else if (NUMERIC_FIELDS.includes(field)) value = value === '' || value == null ? null : Number(value);
+    else value = value ? String(value).trim() : '';
+    rec[field] = value;
+  }
   await kvPut(accountId, apiToken, key, JSON.stringify(rec));
   return Response.json({ ok: true, player: rec }, { headers: CORS });
 }
