@@ -240,9 +240,18 @@
     async function setDuesFields(username, fields) {
       return queueWrite(username, async () => {
         try {
+          // Send the player's WHOLE dues row, not just the changed field. The server
+          // re-reads KV before writing, and that read can be stale for ~a minute after
+          // a previous save — so a lone field edit (e.g. Date Paid right after ticking
+          // Paid) would be merged onto an old copy and silently drop the other fields.
+          // This tab's own state is the authority (writes are queued per player).
+          const cur = state.dues[username.toLowerCase()] || {};
+          const full = {};
+          for (const f of ['paid', 'datePaid', 'service', 'amount', 'carryOver']) if (cur[f] !== undefined) full[f] = cur[f];
+          const merged = { ...full, ...fields };
           const res = await fetch(DUES_API, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'set', season: state.season, username, fields }),
+            body: JSON.stringify({ action: 'set', season: state.season, username, fields: merged }),
           });
           if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Save failed');
           const d = await res.json();
