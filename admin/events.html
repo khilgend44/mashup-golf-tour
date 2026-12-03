@@ -1301,9 +1301,10 @@ ${isKv ? `<button class="details-btn text-xs font-heading font-600 tracking-wide
       submitComplete(eventId, ev.name || eventId, ctp);
     }
 
-    // "Not yet played" means zero holes started — no scorecard entry at
-    // all for that player on this tournament yet. Someone mid-round
-    // already knows they're playing and doesn't need a nudge to start.
+    // "Left to play" means fewer rounds started than the event has — a
+    // round with no scorecard entry for that player on this tournament yet.
+    // Someone mid-round already knows they're playing it, so a started
+    // round counts as played.
     const stripSub = n => String(n).toLowerCase().replace(/\s*\(sub\)$/, '');
 
     async function showRemindModal(eventId) {
@@ -1336,8 +1337,17 @@ ${isKv ? `<button class="details-btn text-xs font-heading font-600 tracking-wide
         ev.tournamentId ? fetchScorecards(ev.tournamentId) : Promise.resolve([]),
         fetch('/admin/api/players'),
       ]);
-      const started = new Set(scorecards.map(c => String(c.player_name || '').toLowerCase()));
-      const unplayed = roster.filter(n => !started.has(stripSub(n)));
+      const totalRounds = ev.rounds?.length || 1;
+      const started = new Map(); // player → Set of round numbers started
+      for (const c of scorecards) {
+        const k = String(c.player_name || '').toLowerCase();
+        if (!started.has(k)) started.set(k, new Set());
+        started.get(k).add(Number(c.round) || 1);
+      }
+      const missingRounds = n => Array.from({ length: totalRounds }, (_, i) => i + 1)
+        .filter(r => !started.get(stripSub(n))?.has(r));
+      const unplayed = roster.filter(n => missingRounds(n).length);
+      const label = n => totalRounds > 1 ? `${n} (${missingRounds(n).map(r => `R${r}`).join(', ')})` : n;
 
       const discord = pRes.ok ? ((await pRes.json()).discord || {}) : {};
       const taggable = unplayed.filter(n => discord[stripSub(n)]);
@@ -1345,15 +1355,15 @@ ${isKv ? `<button class="details-btn text-xs font-heading font-600 tracking-wide
 
       modal.dataset.usernames = JSON.stringify(taggable);
       document.getElementById('remind-sub').textContent =
-        `${unplayed.length} of ${roster.length} haven't posted a scorecard yet`;
+        `${unplayed.length} of ${roster.length} still have ${totalRounds > 1 ? 'a round' : 'their round'} left to play`;
       document.getElementById('remind-recipients').textContent =
-        unplayed.length ? unplayed.join(', ') : 'Everyone has posted a scorecard — nobody to remind.';
+        unplayed.length ? unplayed.map(label).join(', ') : 'Everyone has played every round — nobody to remind.';
       document.getElementById('remind-noid-note').textContent = noId.length
         ? `${noId.length} of those have no Discord ID on file and can't be tagged — add IDs on the Players page.`
         : '';
       document.getElementById('remind-noid-note').classList.toggle('hidden', noId.length === 0);
       document.getElementById('remind-message').value = unplayed.length
-        ? `⏰ Friendly reminder — you haven't posted a scorecard yet for **${ev.name || ev.id}**. The week wraps up Sunday, so get your round in when you can!`
+        ? `⏰ Friendly reminder — you still have ${totalRounds > 1 ? 'a round' : 'your round'} left to play for **${ev.name || ev.id}**. The week wraps up Sunday, so get it in when you can!`
         : '';
       document.getElementById('remind-send').disabled = taggable.length === 0;
     }
