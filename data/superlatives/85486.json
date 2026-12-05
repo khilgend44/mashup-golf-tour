@@ -1,6 +1,6 @@
 {
   "tournamentId": 85486,
-  "generatedAt": "2026-12-05T11:27:00Z",
+  "generatedAt": "2026-12-05T19:47:43Z",
   "driveOfWeek": [
     {
       "player": "StalcupFarms13",
@@ -57,6 +57,14 @@
   ],
   "puttOfWeek": [
     {
+      "player": "garyn2732",
+      "round": 1,
+      "hole": 7,
+      "lengthFt": 39.0,
+      "shotNum": 4,
+      "video": "https://www.youtube.com/watch?v=2hcGLZxwJmY&t=1341s"
+    },
+    {
       "player": "phishman3579",
       "round": 2,
       "hole": 11,
@@ -71,14 +79,6 @@
       "lengthFt": 29.0,
       "shotNum": 3,
       "video": "https://www.youtube.com/watch?v=uVAwtY8owRw&t=2692s"
-    },
-    {
-      "player": "winch99",
-      "round": 1,
-      "hole": 11,
-      "lengthFt": 26.0,
-      "shotNum": 3,
-      "video": "https://www.youtube.com/watch?v=9Du3SKACa4I&t=1253s"
     }
   ]
 }
